@@ -11,6 +11,7 @@
 | **Target Networks** | Mantle Mainnet (`5000`) & Mantle Sepolia Testnet (`5003`) |
 | **Canonical Asset Integration** | Mantle `mETH` (`0xcDA86A272531e8640cD7F1a92c01839911B90bb0`), `cmETH`, and Mantle `USDC` |
 | **Live Interactive Demo** | [https://shah-limon.github.io/devcrypto-hub/mantleshield/](https://shah-limon.github.io/devcrypto-hub/mantleshield/) |
+| **Narrated 720p Demo Video** | `dist/mantleshield-demo.mp4` (`2m01s`, `1280×720` 30fps H.264/AAC MP4, `7.87 MB`, `0` black frames — studio walkthrough + live `forge test -vv` `18/18` & `2,560` fuzz runs proof) |
 | **License** | MIT Open-Source Public Good (Zero protocol fee on core vault) |
 
 ---

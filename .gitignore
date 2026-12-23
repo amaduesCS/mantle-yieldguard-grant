@@ -17,8 +17,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Scratch / verification screenshots
+# Scratch / verification screenshots & media outputs
 *.png
 *.jpg
+dist/
 __pycache__/
 node_modules/
