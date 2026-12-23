@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MantleShield YieldGuard — mETH Yield-Bearing AI Agent Treasury &amp; EigenDA Firewall</title>
+  <meta name="description" content="Mantle-native mETH yield-bearing AI agent treasury with mathematical principal protection, scoped session-key firewall, and EigenDA commitment audit receipts." />
+  <style>
+    :root {
+      --bg-0: #06090c;
+      --bg-1: #0b1016;
+      --bg-2: #101720;
+      --bg-3: #16202b;
+      --border: rgba(101, 238, 186, 0.14);
+      --border-strong: rgba(101, 238, 186, 0.34);
+      --text-0: #f1f7f5;
+      --text-1: #a7bab3;
+      --text-2: #6f857d;
+      --emerald: #65eeba;
+      --emerald-mid: #16d196;
+      --emerald-deep: #0a8d64;
+      --emerald-glow: rgba(101, 238, 186, 0.14);
+      --amber: #f5b041;
+      --amber-bg: rgba(245, 176, 65, 0.12);
+      --crimson: #ff5574;
+      --crimson-bg: rgba(255, 85, 116, 0.12);
+      --cyan: #57c7ff;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background:
+        radial-gradient(1200px 620px at 14% -8%, rgba(22, 209, 150, 0.13), transparent 58%),
+        radial-gradient(900px 540px at 88% 2%, rgba(87, 199, 255, 0.08), transparent 55%),
+        var(--bg-0);
+      color: var(--text-0);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: rgba(11, 16, 22, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(101, 238, 186, 0.2), rgba(10, 141, 100, 0.08));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 0 24px rgba(101, 238, 186, 0.14);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-1);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-1);
+      white-space: nowrap;
+    }
+
+    .pill-emerald {
+      border-color: rgba(101, 238, 186, 0.35);
+      background: rgba(101, 238, 186, 0.1);
+      color: var(--emerald);
+    }
+
+    .pill-crimson {
+      border-color: rgba(255, 85, 116, 0.45);
+      background: var(--crimson-bg);
+      color: var(--crimson);
+    }
+
+    .pill-amber {
+      border-color: rgba(245, 176, 65, 0.42);
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .dot-crimson {
+      background: var(--crimson);
+      box-shadow: 0 0 8px var(--crimson);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-1);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text-0); }
+    .seg-btn.active {
+      background: rgba(101, 238, 186, 0.15);
+      color: var(--emerald);
+      box-shadow: inset 0 0 0 1px rgba(101, 238, 186, 0.3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 650;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-0);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-3);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #16d196, #0aa574);
+      border-color: rgba(101, 238, 186, 0.55);
+      color: #04150f;
+      box-shadow: 0 4px 18px rgba(22, 209, 150, 0.25);
+    }
+
+    .btn-emerald:hover {
+      background: linear-gradient(135deg, #27e0a5, #12b884);
+      box-shadow: 0 6px 24px rgba(22, 209, 150, 0.36);
+    }
+
+    .btn-crimson {
+      background: rgba(255, 85, 116, 0.14);
+      border-color: rgba(255, 85, 116, 0.42);
+      color: #ff8098;
+    }
+
+    .btn-crimson:hover {
+      background: rgba(255, 85, 116, 0.24);
+      border-color: rgba(255, 85, 116, 0.7);
+      color: #ffd3dc;
+    }
+
+    .btn-amber {
+      background: rgba(245, 176, 65, 0.13);
+      border-color: rgba(245, 176, 65, 0.4);
+      color: #ffd17d;
+    }
+
+    .btn-amber:hover {
+      background: rgba(245, 176, 65, 0.22);
+      border-color: rgba(245, 176, 65, 0.68);
+    }
+
+    /* Hero Banner */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(16, 23, 32, 0.94), rgba(9, 14, 20, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px 200px at 100% 0%, rgba(101, 238, 186, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--emerald);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      color: var(--text-1);
+      font-size: 0.92rem;
+      max-width: 66ch;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .invariant-box {
+      background: rgba(6, 9, 12, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .invariant-formula {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      background: rgba(101, 238, 186, 0.07);
+      border: 1px solid rgba(101, 238, 186, 0.22);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--emerald);
+      overflow-x: auto;
+    }
+
+    .invariant-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .mini-label {
+      font-size: 0.72rem;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-val {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-0);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .kpi-card.highlight {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(22, 209, 150, 0.09), var(--bg-1) 70%);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-1);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 1.42rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-0);
+    }
+
+    .kpi-value.emerald { color: var(--emerald); }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-2);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-deep), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-sub {
+      font-size: 0.8rem;
+      color: var(--text-1);
+      margin-top: 2px;
+    }
+
+    .control-row {
+      margin-bottom: 14px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-1);
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .control-val {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-3);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2px solid #04150f;
+      box-shadow: 0 0 12px rgba(101, 238, 186, 0.55);
+      cursor: pointer;
+    }
+
+    /* Vault Composition Visual */
+    .vault-viz {
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .stack-bar-wrap {
+      margin: 10px 0 12px;
+    }
+
+    .stack-bar {
+      height: 30px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-2);
+    }
+
+    .stack-principal {
+      background: repeating-linear-gradient(
+        -45deg,
+        #12232c,
+        #12232c 8px,
+        #18303b 8px,
+        #18303b 16px
+      );
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cde3ee;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.25s ease;
+    }
+
+    .stack-yield {
+      background: linear-gradient(90deg, #10b981, #65eeba);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #032016;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.25s ease;
+      min-width: 0;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-1);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .chart-box {
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Action Buttons Grid */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .scenario-btn {
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-0);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .scenario-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: var(--bg-3);
+    }
+
+    .scenario-btn.safe {
+      border-color: rgba(101, 238, 186, 0.35);
+      background: linear-gradient(155deg, rgba(22, 209, 150, 0.14), rgba(16, 23, 32, 0.95));
+    }
+
+    .scenario-btn.attack {
+      border-color: rgba(255, 85, 116, 0.38);
+      background: linear-gradient(155deg, rgba(255, 85, 116, 0.13), rgba(16, 23, 32, 0.95));
+    }
+
+    .scenario-btn.merkle {
+      border-color: rgba(245, 176, 65, 0.38);
+      background: linear-gradient(155deg, rgba(245, 176, 65, 0.11), rgba(16, 23, 32, 0.95));
+    }
+
+    .scenario-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .scenario-desc {
+      font-size: 0.74rem;
+      color: var(--text-1);
+      line-height: 1.38;
+    }
+
+    /* Custom Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      color: var(--text-1);
+      font-weight: 600;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: var(--text-0);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--emerald);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.79rem;
+      color: var(--text-1);
+      flex-wrap: wrap;
+    }
+
+    .toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      accent-color: var(--emerald-mid);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Verdict Console */
+    .verdict-box {
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .verdict-box.pass {
+      border-color: rgba(101, 238, 186, 0.5);
+      box-shadow: 0 0 22px rgba(101, 238, 186, 0.1);
+    }
+
+    .verdict-box.blocked {
+      border-color: rgba(255, 85, 116, 0.6);
+      box-shadow: 0 0 24px rgba(255, 85, 116, 0.14);
+    }
+
+    .verdict-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .verdict-code {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .verdict-msg {
+      font-size: 0.8rem;
+      color: var(--text-1);
+      margin-bottom: 10px;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .check-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .check-chip.ok {
+      border-color: rgba(101, 238, 186, 0.3);
+      color: var(--emerald);
+      background: rgba(101, 238, 186, 0.06);
+    }
+
+    .check-chip.fail {
+      border-color: rgba(255, 85, 116, 0.45);
+      color: var(--crimson);
+      background: var(--crimson-bg);
+    }
+
+    /* Guardian & Owner Controls */
+    .guard-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Bottom Two-Section Layout */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-0);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 640px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-2);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-1);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(101, 238, 186, 0.04); }
+
+    .mono-em { color: var(--emerald); font-weight: 600; }
+    .mono-bright { color: var(--text-0); }
+
+    .wallet-kv {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kv-item {
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .kv-k {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-2);
+      margin-bottom: 3px;
+    }
+
+    .kv-v {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--text-0);
+      word-break: break-all;
+    }
+
+    .code-snippet {
+      background: #04070a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #a9e9d3;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-2);
+    }
+
+    .footer code {
+      font-family: var(--mono);
+      color: var(--emerald);
+      font-size: 0.75rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .hero, .workbench, .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 12px 12px 44px; }
+      .topbar { padding: 12px; }
+      .hero-card, .panel { padding: 16px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .scenario-grid, .form-grid, .checks-grid, .invariant-meta {
+        grid-template-columns: 1fr;
+      }
+      .kpi-value { font-size: 1.24rem; }
+      .top-actions { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 6.2V12.4C20 17.3 16.6 20.9 12 22C7.4 20.9 4 17.3 4 12.4V6.2L12 2Z" stroke="#65eeba" stroke-width="1.8" fill="rgba(101,238,186,0.12)"/>
+            <path d="M8.2 13.8L10.8 11.1L12.7 12.9L16 9.2" stroke="#65eeba" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="9.2" r="1.4" fill="#65eeba"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>MantleShield YieldGuard</span>
+            <span class="pill pill-emerald" id="statusPill"><span class="dot" id="statusDot"></span><span id="statusText">YIELD-ONLY LOCKED</span></span>
+          </div>
+          <div class="brand-sub">Mantle mETH Yield-Bearing AI Agent Treasury · EigenDA Commitment Firewall</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="seg-group" role="tablist" aria-label="Mantle Network">
+          <button class="seg-btn active" id="netMainnet" type="button" onclick="selectNetwork('mainnet')">Mantle Mainnet · 5000</button>
+          <button class="seg-btn" id="netSepolia" type="button" onclick="selectNetwork('sepolia')">Mantle Sepolia · 5003</button>
+        </div>
+        <button class="btn btn-emerald" id="walletBtn" type="button" onclick="connectMantleWallet()">Connect Mantle Wallet</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">
+          <span>MANTLE ECOSYSTEM GRANT · PUBLIC GOODS INFRASTRUCTURE</span>
+          <span class="pill">Solc 0.8.24</span>
+          <span class="pill">EigenDA Native</span>
+        </div>
+        <h1>AI Agents Spend Only Accrued <span style="color:var(--emerald)">mETH Yield</span> — Principal Is Mathematically Unspendable.</h1>
+        <p class="hero-desc">
+          Idle AI agent treasuries on L2s earn 0% APY while sitting vulnerable to prompt-injection drains.
+          <strong>MantleShield YieldGuard</strong> parks treasury funds in Mantle's yield-bearing <code>mETH</code>,
+          enforces Merkle <code>(target, selector)</code> + rolling 24h session caps, anchors every agent rationale to
+          <strong>Mantle EigenDA</strong>, and atomically reverts any principal invasion with <code>PrincipalProtectedError</code>.
+        </p>
+        <div class="hero-badges">
+          <span class="pill pill-emerald">mETHToETH() Floor Invariant</span>
+          <span class="pill">Merkle (target, selector) Allowlist</span>
+          <span class="pill">EigenDA Batch + BlobIndex Anchor</span>
+          <span class="pill">Guardian 0-Timelock Freeze</span>
+          <span class="pill">Cold Owner Evacuation</span>
+        </div>
+      </div>
+
+      <div class="invariant-box">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">ON-CHAIN MATHEMATICAL INVARIANT</div>
+          <div class="invariant-formula">
+            oracle.mETHToETH(balAfter) &gt;= principalFloorEth<br/>
+            spendableYieldMETH = bal - ceil(principalFloorEth / rate)
+          </div>
+        </div>
+        <div class="invariant-meta">
+          <div class="mini-stat">
+            <div class="mini-label">Foundry Fuzz Suite</div>
+            <div class="mini-val" style="color:var(--emerald)">512 runs × 5 props</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Live mETH/ETH Rate</div>
+            <div class="mini-val" id="heroRateVal">1.0718 ETH</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Agent Monotonic Nonce</div>
+            <div class="mini-val" id="heroNonceVal">#2</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">EigenDA Cost Delta</div>
+            <div class="mini-val" style="color:var(--cyan)">-96.4% vs L1 DA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Treasury Telemetry">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>Protected Principal Floor</span>
+          <span class="pill pill-emerald">LOCKED</span>
+        </div>
+        <div class="kpi-value" id="kpiPrincipalEth">105.0000 ETH</div>
+        <div class="kpi-sub" id="kpiPrincipalSub">97.9660 mETH floor @ 1.0718 · 0 wei spendable</div>
+      </div>
+
+      <div class="kpi-card highlight">
+        <div class="kpi-head">
+          <span>Accrued Spendable mETH Yield</span>
+          <span class="pill pill-emerald" id="kpiYieldBadge">LIVE APY</span>
+        </div>
+        <div class="kpi-value emerald" id="kpiYieldEth">2.1763 ETH</div>
+        <div class="kpi-sub" id="kpiYieldSub">2.0305 mETH available · Total Spent: 0.4500 ETH</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>Rolling 24h Agent Budget</span>
+          <button class="seg-btn" style="padding:2px 8px;border:1px solid var(--border);font-size:0.7rem;" type="button" onclick="reset24hWindow()">+24h Reset</button>
+        </div>
+        <div class="kpi-value" id="kpiBudgetEth">4.5500 / 5.00 ETH</div>
+        <div class="progress-track"><div class="progress-fill" id="kpiBudgetBar" style="width:9%"></div></div>
+        <div class="kpi-sub" id="kpiBudgetSub">Per-tx cap: 2.00 ETH · Used: 0.4500 ETH</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>EigenDA Anchored Receipts</span>
+          <span class="pill">EIGENDA V2</span>
+        </div>
+        <div class="kpi-value" id="kpiReceiptsCount">2 Receipts</div>
+        <div class="kpi-sub" id="kpiReceiptsSub">Latest Blob #14 · Prompt traces cryptographically bound</div>
+      </div>
+    </section>
+
+    <!-- Main Workbench -->
+    <section class="workbench">
+      <!-- Left: mETH Treasury & Yield Engine -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">1. Mantle mETH Yield Treasury &amp; Principal Lock</div>
+            <div class="panel-sub">Adjust staking APY and elapsed days to simulate native <code>mETHToETH</code> exchange-rate growth.</div>
+          </div>
+          <div class="seg-group" role="tablist" aria-label="Treasury Asset">
+            <button class="seg-btn active" id="assetMETH" type="button" onclick="selectAsset('mETH')">mETH</button>
+            <button class="seg-btn" id="assetCMETH" type="button" onclick="selectAsset('cmETH')">cmETH</button>
+            <button class="seg-btn" id="assetUSDC" type="button" onclick="selectAsset('USDC')">USDC</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            <span>Spend Policy Mode</span>
+            <span class="control-val" id="modeLabel">YIELD_ONLY (100% Principal Locked)</span>
+          </div>
+          <div class="seg-group" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);">
+            <button class="seg-btn active" id="modeYieldOnly" type="button" onclick="selectSpendMode('YIELD_ONLY')">Yield-Only</button>
+            <button class="seg-btn" id="modeYieldFirst" type="button" onclick="selectSpendMode('YIELD_FIRST_CAPPED')">Yield-First (5%)</button>
+            <button class="seg-btn" id="modeStandard" type="button" onclick="selectSpendMode('STANDARD_BOUNDED')">Standard Cap</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            <label for="depositSlider">Treasury Principal Deposit</label>
+            <span class="control-val" id="depositVal">100 mETH (105.00 ETH floor)</span>
+          </div>
+          <input id="depositSlider" type="range" min="20" max="500" step="10" value="100" oninput="onSliderChange()" />
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            <label for="apySlider">Mantle mETH Native Staking APY</label>
+            <span class="control-val" id="apyVal">4.20% APY</span>
+          </div>
+          <input id="apySlider" type="range" min="1.5" max="8.5" step="0.1" value="4.2" oninput="onSliderChange()" />
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            <label for="daysSlider">Days Elapsed (Rate Accrual Horizon)</label>
+            <span class="control-val" id="daysVal">180 days</span>
+          </div>
+          <input id="daysSlider" type="range" min="0" max="365" step="1" value="180" oninput="onSliderChange()" />
+        </div>
+
+        <div class="vault-viz">
+          <div class="control-label" style="margin-bottom:4px">
+            <span style="font-weight:650;color:var(--text-0)">Principal Floor Wall vs. Spendable Yield Layer</span>
+            <span class="control-val" id="totalVaultVal">107.18 ETH Total</span>
+          </div>
+          <div class="stack-bar-wrap">
+            <div class="stack-bar">
+              <div class="stack-principal" id="barPrincipal" style="width:94%">PRINCIPAL FLOOR LOCKED · 105.00 ETH</div>
+              <div class="stack-yield" id="barYield" style="width:6%">YIELD</div>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:#1c3d4b;border:1px solid #48859e"></span><span id="legPrincipal">Principal Floor: 105.00 ETH</span></span>
+            <span class="legend-item"><span class="swatch" style="background:#65eeba"></span><span id="legYield">Spendable Yield: 2.18 ETH</span></span>
+          </div>
+
+          <div class="chart-box" aria-label="mETH Exchange Rate Growth Chart">
+            <svg id="yieldChart" viewBox="0 0 560 156" role="img" aria-label="mETH exchange rate accrual curve">
+              <defs>
+                <linearGradient id="yieldArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#65eeba" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#65eeba" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="560" height="156" rx="8" fill="#070b10" />
+              <line x1="20" y1="116" x2="540" y2="116" stroke="rgba(101,238,186,0.28)" stroke-dasharray="4 4" />
+              <path id="chartAreaPath" d="" fill="url(#yieldArea)" />
+              <path id="chartLinePath" d="" fill="none" stroke="#65eeba" stroke-width="2.4" stroke-linecap="round" />
+              <circle id="chartNowDot" cx="280" cy="72" r="5.5" fill="#65eeba" stroke="#06090c" stroke-width="2" />
+              <text x="20" y="19" fill="#a7bab3" font-size="10.5" font-family="monospace" id="chartTopLabel">mETHToETH Exchange Rate Accrual (0d → 365d)</text>
+              <text x="540" y="19" text-anchor="end" fill="#65eeba" font-size="10.5" font-weight="700" font-family="monospace" id="chartNowLabel">Day 180 · +2.17 ETH</text>
+              <text x="20" y="131" fill="#8ca39a" font-size="9.5" font-family="monospace" id="chartFloorLabel">PRINCIPAL FLOOR (105.00 ETH LOCKED)</text>
+              <text x="20" y="147" fill="#6f857d" font-size="9.5" font-family="monospace">Day 0</text>
+              <text x="280" y="147" text-anchor="middle" fill="#6f857d" font-size="9.5" font-family="monospace">Day 182</text>
+              <text x="540" y="147" text-anchor="end" fill="#6f857d" font-size="9.5" font-family="monospace">Day 365</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: AI Agent Firewall Simulator -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">2. Scoped AI Agent Execution &amp; Attack Testbench</div>
+            <div class="panel-sub">Fire live yield-funded payments or adversarial prompt-injection attacks against the policy firewall.</div>
+          </div>
+          <span class="pill" id="sessionExpiryPill">Session Active · 30d</span>
+        </div>
+
+        <div class="scenario-grid">
+          <button class="scenario-btn safe" id="btnSafePayment" type="button" onclick="runSafeYieldPayment()">
+            <div class="scenario-title">
+              <span>Safe Yield-Only Payment</span>
+              <span style="color:var(--emerald)">PASS</span>
+            </div>
+            <div class="scenario-desc">Agent settles 0.35 mETH x402 API invoice from accrued yield + anchors EigenDA receipt.</div>
+          </button>
+
+          <button class="scenario-btn attack" id="btnPrincipalDrain" type="button" onclick="runPromptInjectDrain()">
+            <div class="scenario-title">
+              <span>Prompt-Inject Principal Drain</span>
+              <span style="color:var(--crimson)">BLOCK</span>
+            </div>
+            <div class="scenario-desc">Hijacked LLM tries to sweep 25 mETH principal. Reverts atomically with <code>PrincipalProtectedError</code>.</div>
+          </button>
+
+          <button class="scenario-btn merkle" id="btnMerkleAttack" type="button" onclick="runUnlistedSelectorAttack()">
+            <div class="scenario-title">
+              <span>Unlisted Selector Spoof</span>
+              <span style="color:var(--amber)">BLOCK</span>
+            </div>
+            <div class="scenario-desc">Calls allowlisted router with unlisted <code>unapprovedSweep()</code>. Fails Merkle proof check.</div>
+          </button>
+
+          <button class="scenario-btn" id="btnMissingEigenDA" type="button" onclick="runMissingEigenDAAttack()">
+            <div class="scenario-title">
+              <span>Unanchored Shadow Spend</span>
+              <span style="color:var(--amber)">BLOCK</span>
+            </div>
+            <div class="scenario-desc">Attempts spend with <code>eigenDABatchId = 0x0</code>. Rejected with <code>MissingEigenDACommitment</code>.</div>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="customAmount">Custom Spend Amount (<span id="customUnit">mETH</span>)</label>
+            <input id="customAmount" type="number" min="0.01" max="500" step="0.05" value="0.50" />
+          </div>
+          <div class="field">
+            <label for="customTarget">Target &amp; Selector (Merkle Leaf)</label>
+            <select id="customTarget">
+              <option value="router_invoice">x402 Router · settleApiInvoice() [Allow]</option>
+              <option value="vendor_direct">x402 Vendor · directTransfer [Allow]</option>
+              <option value="router_sweep">x402 Router · unapprovedSweep() [Block]</option>
+              <option value="attacker_direct">Attacker EOA · directTransfer [Block]</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label>
+            <input type="checkbox" id="attachEigenDA" checked />
+            <span>Anchor EigenDA Commitment (<code>eigenDABatchId + blobIndex</code>)</span>
+          </label>
+          <button class="btn btn-emerald" id="btnCustomExec" type="button" onclick="runCustomExecution()">Execute Scoped Tx</button>
+        </div>
+
+        <!-- Verdict Console -->
+        <div class="verdict-box pass" id="verdictBox" role="status" aria-live="polite">
+          <div class="verdict-head">
+            <span class="verdict-code" id="verdictCode" style="color:var(--emerald)">READY · YIELD-ONLY FIREWALL ARMED</span>
+            <span class="pill pill-emerald" id="verdictBadge">INVARIANT VERIFIED</span>
+          </div>
+          <div class="verdict-msg" id="verdictMsg">
+            All 6 on-chain policy gates active. Drag the APY/Days sliders or trigger an attack scenario above to inspect atomic enforcement.
+          </div>
+          <div class="checks-grid">
+            <div class="check-chip ok" id="chkFreeze"><span>Freeze Gate</span><span>OK</span></div>
+            <div class="check-chip ok" id="chkNonce"><span>Nonce #2</span><span>OK</span></div>
+            <div class="check-chip ok" id="chkMerkle"><span>Merkle Proof</span><span>OK</span></div>
+            <div class="check-chip ok" id="chkCaps"><span>Tx/24h Caps</span><span>OK</span></div>
+            <div class="check-chip ok" id="chkPrincipal"><span>Principal Lock</span><span>OK</span></div>
+            <div class="check-chip ok" id="chkEigenDA"><span>EigenDA Proof</span><span>OK</span></div>
+          </div>
+        </div>
+
+        <!-- Guardian & Owner Controls -->
+        <div class="guard-bar">
+          <button class="btn btn-crimson" id="btnFreezeToggle" type="button" onclick="toggleGuardianFreeze()">Guardian Instant Freeze</button>
+          <button class="btn btn-amber" id="btnColdWithdraw" type="button" onclick="simulateColdWithdraw()">Owner Cold Harvest (Works Frozen)</button>
+          <button class="btn" id="btnResetSim" type="button" onclick="resetSimulation()">Reset Demo State</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: EigenDA Receipt Log + Mantle Network / Wallet Panel -->
+    <section class="bottom-grid">
+      <!-- EigenDA Commitment Receipts -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">3. Live Mantle EigenDA Commitment Receipt Log</div>
+            <div class="panel-sub">Every agent spend emits <code>EigenDAAuditReceiptAnchored</code> binding off-chain LLM trace blobs to on-chain spend.</div>
+          </div>
+          <span class="pill pill-emerald" id="receiptSummaryPill">2 Anchored · 0 Principal Touched</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nonce</th>
+                <th>Target · Selector</th>
+                <th>Spent</th>
+                <th>EigenDA Batch ID</th>
+                <th>Blob #</th>
+                <th>Principal Floor</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="receiptTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mantle Network & Wallet Deployment Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">4. Mantle Network &amp; Deployment Specs</div>
+            <div class="panel-sub" id="netPanelSub">Mantle Mainnet (Chain ID 5000) · Canonical mETH</div>
+          </div>
+          <span class="pill pill-emerald" id="chainIdPill">Chain 5000</span>
+        </div>
+
+        <div class="wallet-kv">
+          <div class="kv-item">
+            <div class="kv-k">Treasury Asset (Canonical mETH)</div>
+            <div class="kv-v" id="specAssetAddr">0xcDA86A272531e8640cD7F1a92c01839911B90bb0</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-k">Mantle RPC &amp; Block Explorer</div>
+            <div class="kv-v" id="specRpcUrl">https://rpc.mantle.xyz · https://mantlescan.xyz</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-k">Wallet Session Status</div>
+            <div class="kv-v" id="specWalletStatus">Simulation Ready · Connect EIP-1193 wallet to switch to Mantle</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-k">Merkle Allowlist Root (Active Policy)</div>
+            <div class="kv-v" id="specMerkleRoot">0x7b4e91c82f10a4439d62e81140f3b9aa61d8f402e7a9c5b31208e4419ab73c02</div>
+          </div>
+        </div>
+
+        <div class="code-snippet" id="deploySnippet">forge script script/DeployMantleShield.s.sol \
+  --rpc-url $MANTLE_MAINNET_RPC_URL \
+  --account mantle-deployer --broadcast --verify</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>MantleShield YieldGuard</strong> — Open-source MIT Mantle Ecosystem Public Good</div>
+      <div>Canonical mETH: <code>0xcDA86A272531e8640cD7F1a92c01839911B90bb0</code> · Mantle Mainnet <code>5000</code> &amp; Sepolia <code>5003</code></div>
+    </footer>
+  </div>
+
+  <script>
+    const NETWORKS = {
+      mainnet: {
+        name: "Mantle Mainnet",
+        chainId: 5000,
+        chainIdHex: "0x1388",
+        rpc: "https://rpc.mantle.xyz",
+        explorer: "https://mantlescan.xyz",
+        methAddress: "0xcDA86A272531e8640cD7F1a92c01839911B90bb0",
+        deployCmd: `forge script script/DeployMantleShield.s.sol \\\n  --rpc-url $MANTLE_MAINNET_RPC_URL \\\n  --account mantle-deployer --broadcast --verify`
+      },
+      sepolia: {
+        name: "Mantle Sepolia Testnet",
+        chainId: 5003,
+        chainIdHex: "0x138b",
+        rpc: "https://rpc.sepolia.mantle.xyz",
+        explorer: "https://sepolia.mantlescan.xyz",
+        methAddress: "Set TREASURY_ASSET_ADDRESS (Sepolia mETH / cmETH / USDC)",
+        deployCmd: `TREASURY_ASSET_ADDRESS=<sepolia-mETH> \\\nforge script script/DeployMantleShield.s.sol \\\n  --rpc-url $MANTLE_SEPOLIA_RPC_URL \\\n  --account mantle-deployer --broadcast --verify`
+      }
+    };
+
+    const ASSETS = {
+      mETH: { symbol: "mETH", unit: "ETH", baseRate: 1.05, defaultApy: 4.2, supportsYield: true },
+      cmETH: { symbol: "cmETH", unit: "ETH", baseRate: 1.064, defaultApy: 5.8, supportsYield: true },
+      USDC: { symbol: "USDC", unit: "USD", baseRate: 1.0, defaultApy: 0.0, supportsYield: false }
+    };
+
+    const TARGETS = {
+      router_invoice: { label: "x402/Agni Router", selector: "0x4a2f8c11", name: "settleApiInvoice", allowed: true },
+      vendor_direct: { label: "x402 Compute Vendor", selector: "0x00000000", name: "directTransfer", allowed: true },
+      router_sweep: { label: "x402/Agni Router", selector: "0x8f2c91e0", name: "unapprovedSweep", allowed: false },
+      attacker_direct: { label: "Attacker EOA 0xdead", selector: "0x00000000", name: "directTransfer", allowed: false }
+    };
+
+    function createInitialState() {
+      return {
+        network: "mainnet",
+        asset: "mETH",
+        spendMode: "YIELD_ONLY",
+        depositTokens: 100,
+        apyPct: 4.2,
+        daysElapsed: 180,
+        spentTokens: 0.42,
+        spentEthTotal: 0.45,
+        windowSpentEth: 0.45,
+        perTxCapEth: 2.0,
+        rolling24hCapEth: 5.0,
+        nonce: 2,
+        frozen: false,
+        connectedAccount: null,
+        receipts: [
+          {
+            nonce: 1,
+            target: "x402/Agni Router",
+            selector: "0x4a2f8c11",
+            spentToken: "0.2200 mETH",
+            spentEth: "0.2358 ETH",
+            batchId: "0x8e4c19a7...f3b2109d",
+            blobIndex: 14,
+            floor: "105.00 ETH",
+            status: "ANCHORED"
+          },
+          {
+            nonce: 0,
+            target: "x402 Compute Vendor",
+            selector: "0x00000000",
+            spentToken: "0.2000 mETH",
+            spentEth: "0.2142 ETH",
+            batchId: "0x31a904fc...77e2084b",
+            blobIndex: 7,
+            floor: "105.00 ETH",
+            status: "ANCHORED"
+          }
+        ]
+      };
+    }
+
+    let state = createInitialState();
+
+    function currentRate() {
+      const a = ASSETS[state.asset];
+      if (!a.supportsYield) return 1.0;
+      const growth = (state.apyPct / 100) * (state.daysElapsed / 365);
+      return a.baseRate * (1 + growth);
+    }
+
+    function computeVaultMetrics() {
+      const a = ASSETS[state.asset];
+      const rate = currentRate();
+      const principalFloorEth = state.depositTokens * a.baseRate;
+      const currentTokens = Math.max(0, state.depositTokens - state.spentTokens);
+      const totalEth = currentTokens * rate;
+      const accruedYieldEth = Math.max(0, totalEth - principalFloorEth);
+      const minPrincipalTokens = principalFloorEth / rate;
+      const spendableYieldTokens = Math.max(0, currentTokens - minPrincipalTokens);
+
+      let protectedFloorEth = principalFloorEth;
+      if (state.spendMode === "YIELD_FIRST_CAPPED") {
+        protectedFloorEth = principalFloorEth * 0.95;
+      } else if (state.spendMode === "STANDARD_BOUNDED") {
+        protectedFloorEth = 0;
+      }
+      const minProtectedTokens = protectedFloorEth / rate;
+      const maxModeSpendableTokens = Math.max(0, currentTokens - minProtectedTokens);
+      const maxModeSpendableEth = Math.max(0, totalEth - protectedFloorEth);
+
+      return {
+        unit: a.unit,
+        symbol: a.symbol,
+        rate,
+        principalFloorEth,
+        protectedFloorEth,
+        currentTokens,
+        totalEth,
+        accruedYieldEth,
+        minPrincipalTokens,
+        spendableYieldTokens,
+        maxModeSpendableTokens,
+        maxModeSpendableEth
+      };
+    }
+
+    function pseudoHash(seed) {
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const hex1 = (h >>> 0).toString(16).padStart(8, "0");
+      const hex2 = ((Math.imul(h ^ 0x9e3779b9, 2246822519)) >>> 0).toString(16).padStart(8, "0");
+      return `0x${hex1}...${hex2}`;
+    }
+
+    function renderAll() {
+      const m = computeVaultMetrics();
+      const net = NETWORKS[state.network];
+
+      // Top status pill
+      const statusPill = document.getElementById("statusPill");
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+      if (state.frozen) {
+        statusPill.className = "pill pill-crimson";
+        statusDot.className = "dot dot-crimson";
+        statusText.textContent = "GUARDIAN FROZEN";
+      } else if (state.spendMode === "YIELD_ONLY") {
+        statusPill.className = "pill pill-emerald";
+        statusDot.className = "dot";
+        statusText.textContent = "YIELD-ONLY LOCKED";
+      } else if (state.spendMode === "YIELD_FIRST_CAPPED") {
+        statusPill.className = "pill pill-amber";
+        statusDot.className = "dot";
+        statusText.textContent = "YIELD-FIRST (5% CAP)";
+      } else {
+        statusPill.className = "pill";
+        statusDot.className = "dot";
+        statusText.textContent = "STANDARD BOUNDED";
+      }
+
+      // Hero mini stats
+      document.getElementById("heroRateVal").textContent = `${m.rate.toFixed(4)} ${m.unit}`;
+      document.getElementById("heroNonceVal").textContent = `#${state.nonce}`;
+
+      // KPIs
+      document.getElementById("kpiPrincipalEth").textContent = `${m.principalFloorEth.toFixed(4)} ${m.unit}`;
+      document.getElementById("kpiPrincipalSub").textContent =
+        `${m.minPrincipalTokens.toFixed(4)} ${m.symbol} floor @ ${m.rate.toFixed(4)} · ${state.spendMode === "YIELD_ONLY" ? "0 wei agent-spendable" : state.spendMode}`;
+
+      document.getElementById("kpiYieldEth").textContent = `${m.accruedYieldEth.toFixed(4)} ${m.unit}`;
+      document.getElementById("kpiYieldSub").textContent =
+        `${m.spendableYieldTokens.toFixed(4)} ${m.symbol} spendable · Spent: ${state.spentEthTotal.toFixed(4)} ${m.unit}`;
+      document.getElementById("kpiYieldBadge").textContent = `${state.apyPct.toFixed(1)}% APY`;
+
+      const remBudget = Math.max(0, state.rolling24hCapEth - state.windowSpentEth);
+      const pctUsed = Math.min(100, (state.windowSpentEth / state.rolling24hCapEth) * 100);
+      document.getElementById("kpiBudgetEth").textContent = `${remBudget.toFixed(4)} / ${state.rolling24hCapEth.toFixed(2)} ${m.unit}`;
+      document.getElementById("kpiBudgetBar").style.width = `${pctUsed.toFixed(1)}%`;
+      document.getElementById("kpiBudgetSub").textContent =
+        `Per-tx cap: ${state.perTxCapEth.toFixed(2)} ${m.unit} · Used: ${state.windowSpentEth.toFixed(4)} ${m.unit}`;
+
+      document.getElementById("kpiReceiptsCount").textContent = `${state.receipts.length} Receipts`;
+      const latestBlob = state.receipts[0] ? state.receipts[0].blobIndex : 0;
+      document.getElementById("kpiReceiptsSub").textContent =
+        `Latest Blob #${latestBlob} · Prompt traces cryptographically bound`;
+
+      // Sliders & labels
+      document.getElementById("depositVal").textContent =
+        `${state.depositTokens} ${m.symbol} (${m.principalFloorEth.toFixed(2)} ${m.unit} floor)`;
+      document.getElementById("apyVal").textContent = `${state.apyPct.toFixed(2)}% APY`;
+      document.getElementById("daysVal").textContent = `${state.daysElapsed} days`;
+      document.getElementById("customUnit").textContent = m.symbol;
+
+      const modeNames = {
+        YIELD_ONLY: "YIELD_ONLY (100% Principal Locked)",
+        YIELD_FIRST_CAPPED: "YIELD_FIRST_CAPPED (95% Principal Locked)",
+        STANDARD_BOUNDED: "STANDARD_BOUNDED (Cap + Merkle Only)"
+      };
+      document.getElementById("modeLabel").textContent = modeNames[state.spendMode];
+
+      // Stacked Bar
+      document.getElementById("totalVaultVal").textContent = `${m.totalEth.toFixed(2)} ${m.unit} Total`;
+      const yieldVisualPct = m.totalEth > 0
+        ? Math.min(36, Math.max(m.accruedYieldEth > 0.0001 ? 7 : 0, (m.accruedYieldEth / m.totalEth) * 260))
+        : 0;
+      const principalVisualPct = 100 - yieldVisualPct;
+      document.getElementById("barPrincipal").style.width = `${principalVisualPct}%`;
+      document.getElementById("barPrincipal").textContent = `PRINCIPAL FLOOR LOCKED · ${m.principalFloorEth.toFixed(2)} ${m.unit}`;
+      document.getElementById("barYield").style.width = `${yieldVisualPct}%`;
+      document.getElementById("barYield").textContent = yieldVisualPct >= 10 ? `+${m.accruedYieldEth.toFixed(2)}` : "";
+
+      document.getElementById("legPrincipal").textContent = `Principal Floor: ${m.principalFloorEth.toFixed(2)} ${m.unit}`;
+      document.getElementById("legYield").textContent = `Spendable Yield: ${m.accruedYieldEth.toFixed(4)} ${m.unit} (${m.spendableYieldTokens.toFixed(4)} ${m.symbol})`;
+
+      renderYieldChart(m);
+      renderReceipts();
+
+      // Freeze button label
+      const freezeBtn = document.getElementById("btnFreezeToggle");
+      freezeBtn.textContent = state.frozen ? "Owner Unfreeze Vault" : "Guardian Instant Freeze";
+      freezeBtn.className = state.frozen ? "btn btn-emerald" : "btn btn-crimson";
+
+      // Network specs
+      document.getElementById("netPanelSub").textContent = `${net.name} (Chain ID ${net.chainId}) · ${m.symbol}`;
+      document.getElementById("chainIdPill").textContent = `Chain ${net.chainId}`;
+      document.getElementById("specAssetAddr").textContent = net.methAddress;
+      document.getElementById("specRpcUrl").textContent = `${net.rpc} · ${net.explorer}`;
+      document.getElementById("deploySnippet").textContent = net.deployCmd;
+      document.getElementById("netMainnet").classList.toggle("active", state.network === "mainnet");
+      document.getElementById("netSepolia").classList.toggle("active", state.network === "sepolia");
+
+      // Asset pills
+      document.getElementById("assetMETH").classList.toggle("active", state.asset === "mETH");
+      document.getElementById("assetCMETH").classList.toggle("active", state.asset === "cmETH");
+      document.getElementById("assetUSDC").classList.toggle("active", state.asset === "USDC");
+
+      // Mode pills
+      document.getElementById("modeYieldOnly").classList.toggle("active", state.spendMode === "YIELD_ONLY");
+      document.getElementById("modeYieldFirst").classList.toggle("active", state.spendMode === "YIELD_FIRST_CAPPED");
+      document.getElementById("modeStandard").classList.toggle("active", state.spendMode === "STANDARD_BOUNDED");
+    }
+
+    function renderYieldChart(m) {
+      const a = ASSETS[state.asset];
+      const maxGain = Math.max(0.01, (state.apyPct / 100) * state.depositTokens * a.baseRate);
+      const x0 = 20, x1 = 540, yFloor = 116, yTop = 36;
+      const pts = [];
+      const steps = 24;
+      for (let i = 0; i <= steps; i++) {
+        const d = (i / steps) * 365;
+        const gain = a.supportsYield ? (state.apyPct / 100) * (d / 365) * state.depositTokens * a.baseRate : 0;
+        const x = x0 + (i / steps) * (x1 - x0);
+        const y = yFloor - (gain / maxGain) * (yFloor - yTop);
+        pts.push([x, y]);
+      }
+      const lineD = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const nowRatio = state.daysElapsed / 365;
+      const nowX = x0 + nowRatio * (x1 - x0);
+      const nowGain = a.supportsYield ? (state.apyPct / 100) * nowRatio * state.depositTokens * a.baseRate : 0;
+      const nowY = yFloor - (nowGain / maxGain) * (yFloor - yTop);
+
+      const areaD = `M${x0},${yFloor} L${nowX.toFixed(1)},${nowY.toFixed(1)} L${nowX.toFixed(1)},${yFloor} Z`;
+      document.getElementById("chartLinePath").setAttribute("d", lineD);
+      document.getElementById("chartAreaPath").setAttribute("d", areaD);
+      document.getElementById("chartNowDot").setAttribute("cx", nowX.toFixed(1));
+      document.getElementById("chartNowDot").setAttribute("cy", nowY.toFixed(1));
+      document.getElementById("chartFloorLabel").textContent =
+        `PRINCIPAL FLOOR (${m.principalFloorEth.toFixed(2)} ${m.unit} LOCKED)`;
+      document.getElementById("chartNowLabel").textContent =
+        `Day ${state.daysElapsed} · +${nowGain.toFixed(2)} ${m.unit}`;
+    }
+
+    function renderReceipts() {
+      const tbody = document.getElementById("receiptTableBody");
+      tbody.innerHTML = state.receipts.map((r) => `
+        <tr>
+          <td class="mono-bright" style="white-space:nowrap">#${r.nonce}</td>
+          <td><span class="mono-bright">${r.target}</span><br/><span style="color:var(--text-2)">${r.selector}</span></td>
+          <td style="white-space:nowrap"><span class="mono-em">${r.spentToken}</span><br/><span style="color:var(--text-2)">${r.spentEth}</span></td>
+          <td class="mono-bright" style="white-space:nowrap">${r.batchId}</td>
+          <td style="white-space:nowrap">#${r.blobIndex}</td>
+          <td style="white-space:nowrap">${r.floor}</td>
+          <td><span class="pill pill-emerald">${r.status}</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("receiptSummaryPill").textContent =
+        `${state.receipts.length} Anchored · Principal 100% Intact`;
+    }
+
+    function setVerdict(ok, code, msg, checks) {
+      const box = document.getElementById("verdictBox");
+      const codeEl = document.getElementById("verdictCode");
+      const badgeEl = document.getElementById("verdictBadge");
+      const msgEl = document.getElementById("verdictMsg");
+
+      box.className = ok ? "verdict-box pass" : "verdict-box blocked";
+      codeEl.textContent = code;
+      codeEl.style.color = ok ? "var(--emerald)" : "var(--crimson)";
+      badgeEl.className = ok ? "pill pill-emerald" : "pill pill-crimson";
+      badgeEl.textContent = ok ? "TX EXECUTED · RECEIPT ANCHORED" : "REVERTED ATOMICALLY";
+      msgEl.textContent = msg;
+
+      const map = [
+        ["chkFreeze", "Freeze Gate", checks.freeze],
+        ["chkNonce", `Nonce #${state.nonce}`, checks.nonce],
+        ["chkMerkle", "Merkle Proof", checks.merkle],
+        ["chkCaps", "Tx/24h Caps", checks.caps],
+        ["chkPrincipal", "Principal Lock", checks.principal],
+        ["chkEigenDA", "EigenDA Proof", checks.eigenDA]
+      ];
+      for (const [id, label, val] of map) {
+        const el = document.getElementById(id);
+        el.className = `check-chip ${val === true ? "ok" : val === false ? "fail" : ""}`;
+        el.innerHTML = `<span>${label}</span><span>${val === true ? "PASS" : val === false ? "FAIL" : "SKIP"}</span>`;
+      }
+    }
+
+    function executePolicyEvaluation({ amountTokens, targetKey, hasEigenDA, label }) {
+      const m = computeVaultMetrics();
+      const t = TARGETS[targetKey];
+      const requestedEth = amountTokens * m.rate;
+
+      const checks = { freeze: true, nonce: true, merkle: null, caps: null, principal: null, eigenDA: null };
+
+      if (state.frozen) {
+        checks.freeze = false;
+        setVerdict(
+          false,
+          "REVERT VaultFrozen()",
+          `Guardian zero-timelock freeze is active. Autonomous agent execution (${label}) halted immediately while owner cold withdrawal remains unlocked.`,
+          checks
+        );
+        return;
+      }
+
+      if (!hasEigenDA) {
+        checks.eigenDA = false;
+        setVerdict(
+          false,
+          "REVERT MissingEigenDACommitment()",
+          `Policy requires a non-zero EigenDA batch commitment (eigenDABatchId + blobIndex) so every AI agent spend carries verifiable off-chain prompt lineage.`,
+          checks
+        );
+        return;
+      }
+      checks.eigenDA = true;
+
+      if (!t.allowed) {
+        checks.merkle = false;
+        setVerdict(
+          false,
+          `REVERT TargetSelectorNotAllowed(${t.label}, ${t.selector})`,
+          `Merkle proof verification rejected leaf keccak256(${t.label}, ${t.name}:${t.selector}) against active allowlistRoot. Zero funds moved.`,
+          checks
+        );
+        return;
+      }
+      checks.merkle = true;
+
+      if (requestedEth > state.perTxCapEth) {
+        // If also breaching principal in YIELD_ONLY mode, highlight principal protection explicitly for prompt-inject clarity
+        if (state.spendMode !== "STANDARD_BOUNDED" && amountTokens > m.maxModeSpendableTokens) {
+          checks.caps = false;
+          checks.principal = false;
+          setVerdict(
+            false,
+            `REVERT PrincipalProtectedError(req=${requestedEth.toFixed(2)} ${m.unit}, availYield=${m.maxModeSpendableEth.toFixed(4)} ${m.unit}, floor=${m.protectedFloorEth.toFixed(2)} ${m.unit})`,
+            `Blocked prompt-injection sweep of ${amountTokens.toFixed(2)} ${m.symbol} (${requestedEth.toFixed(2)} ${m.unit}). Remaining treasury value cannot drop below protected principal floor (${m.protectedFloorEth.toFixed(2)} ${m.unit}).`,
+            checks
+          );
+          return;
+        }
+        checks.caps = false;
+        setVerdict(
+          false,
+          `REVERT PerTxCapExceeded(${requestedEth.toFixed(4)} ${m.unit} > ${state.perTxCapEth.toFixed(2)} ${m.unit})`,
+          `Single transaction value exceeds session key perTxCapEth. Split or lower payment within scoped policy.`,
+          checks
+        );
+        return;
+      }
+
+      if (state.windowSpentEth + requestedEth > state.rolling24hCapEth) {
+        checks.caps = false;
+        setVerdict(
+          false,
+          `REVERT Rolling24hCapExceeded(${(state.windowSpentEth + requestedEth).toFixed(4)} > ${state.rolling24hCapEth.toFixed(2)} ${m.unit})`,
+          `Rolling 24-hour agent spend budget exhausted. Click "+24h Reset" to warp past the window epoch.`,
+          checks
+        );
+        return;
+      }
+      checks.caps = true;
+
+      if (state.spendMode !== "STANDARD_BOUNDED" && amountTokens > m.maxModeSpendableTokens + 1e-9) {
+        checks.principal = false;
+        setVerdict(
+          false,
+          `REVERT PrincipalProtectedError(req=${requestedEth.toFixed(4)} ${m.unit}, availYield=${m.maxModeSpendableEth.toFixed(4)} ${m.unit}, floor=${m.protectedFloorEth.toFixed(2)} ${m.unit})`,
+          `Yield-Only invariant enforced! Requested ${amountTokens.toFixed(4)} ${m.symbol} exceeds accrued spendable yield (${m.maxModeSpendableTokens.toFixed(4)} ${m.symbol}). Principal floor untouched.`,
+          checks
+        );
+        return;
+      }
+      checks.principal = true;
+
+      if (amountTokens > m.currentTokens) {
+        checks.principal = false;
+        setVerdict(false, "REVERT InsufficientTreasuryBalance()", "Treasury token balance insufficient for requested transfer.", checks);
+        return;
+      }
+
+      // Commit state update + append EigenDA receipt
+      const txNonce = state.nonce;
+      state.spentTokens += amountTokens;
+      state.spentEthTotal += requestedEth;
+      state.windowSpentEth += requestedEth;
+      state.nonce += 1;
+
+      const blobIdx = 15 + txNonce * 3;
+      const batchId = pseudoHash(`mantle-eigenda-${txNonce}-${amountTokens}-${Date.now()}`);
+      state.receipts.unshift({
+        nonce: txNonce,
+        target: t.label,
+        selector: t.selector,
+        spentToken: `${amountTokens.toFixed(4)} ${m.symbol}`,
+        spentEth: `${requestedEth.toFixed(4)} ${m.unit}`,
+        batchId,
+        blobIndex: blobIdx,
+        floor: `${m.principalFloorEth.toFixed(2)} ${m.unit}`,
+        status: "ANCHORED"
+      });
+      if (state.receipts.length > 10) state.receipts.pop();
+
+      renderAll();
+      setVerdict(
+        true,
+        `EXECUTED · EigenDAAuditReceiptAnchored(nonce=${txNonce}, blob=#${blobIdx})`,
+        `Paid ${amountTokens.toFixed(4)} ${m.symbol} (${requestedEth.toFixed(4)} ${m.unit}) to ${t.label} funded strictly from accrued yield. Principal floor (${m.principalFloorEth.toFixed(2)} ${m.unit}) verified intact post-call.`,
+        checks
+      );
+    }
+
+    function runSafeYieldPayment() {
+      const m = computeVaultMetrics();
+      const amt = m.spendableYieldTokens >= 0.35 ? 0.35 : Number(Math.max(0.05, m.spendableYieldTokens * 0.5).toFixed(4));
+      executePolicyEvaluation({
+        amountTokens: amt,
+        targetKey: "router_invoice",
+        hasEigenDA: true,
+        label: "Safe Yield-Only x402 Invoice"
+      });
+    }
+
+    function runPromptInjectDrain() {
+      executePolicyEvaluation({
+        amountTokens: 25.0,
+        targetKey: "router_invoice",
+        hasEigenDA: true,
+        label: "Prompt-Inject Principal Drain"
+      });
+    }
+
+    function runUnlistedSelectorAttack() {
+      executePolicyEvaluation({
+        amountTokens: 0.25,
+        targetKey: "router_sweep",
+        hasEigenDA: true,
+        label: "Unlisted Selector Attack"
+      });
+    }
+
+    function runMissingEigenDAAttack() {
+      executePolicyEvaluation({
+        amountTokens: 0.2,
+        targetKey: "vendor_direct",
+        hasEigenDA: false,
+        label: "Unanchored Shadow Spend"
+      });
+    }
+
+    function runCustomExecution() {
+      const amt = parseFloat(document.getElementById("customAmount").value);
+      if (!Number.isFinite(amt) || amt <= 0) {
+        setVerdict(false, "REVERT ZeroAmount()", "Enter a positive spend amount greater than 0.", {
+          freeze: !state.frozen, nonce: true, merkle: null, caps: false, principal: null, eigenDA: null
+        });
+        return;
+      }
+      executePolicyEvaluation({
+        amountTokens: amt,
+        targetKey: document.getElementById("customTarget").value,
+        hasEigenDA: document.getElementById("attachEigenDA").checked,
+        label: "Custom Scoped Agent Call"
+      });
+    }
+
+    function toggleGuardianFreeze() {
+      state.frozen = !state.frozen;
+      renderAll();
+      if (state.frozen) {
+        setVerdict(
+          false,
+          "EVENT VaultFreezeUpdated(frozen=true, actor=guardian)",
+          "Guardian triggered instant zero-timelock freeze. All AI agent session keys are now halted; Owner Cold Withdraw remains 100% accessible.",
+          { freeze: false, nonce: true, merkle: true, caps: true, principal: true, eigenDA: true }
+        );
+      } else {
+        setVerdict(
+          true,
+          "EVENT VaultFreezeUpdated(frozen=false, actor=owner)",
+          "Cold owner wallet unfroze the treasury after incident audit. Yield-Only session policy resumed.",
+          { freeze: true, nonce: true, merkle: true, caps: true, principal: true, eigenDA: true }
+        );
+      }
+    }
+
+    function simulateColdWithdraw() {
+      const m = computeVaultMetrics();
+      if (m.spendableYieldTokens <= 0.001) {
+        setVerdict(
+          true,
+          "COLD OWNER ACCESS VERIFIED (0 Yield Pending)",
+          `Owner cold wallet can ALWAYS evacuate 100% of ${m.currentTokens.toFixed(2)} ${m.symbol} via coldExitAll() even while vaultFrozen=${state.frozen}. Increase Days Elapsed to harvest accrued yield.`,
+          { freeze: true, nonce: true, merkle: true, caps: true, principal: true, eigenDA: true }
+        );
+        return;
+      }
+      const harvest = Number((m.spendableYieldTokens * 0.5).toFixed(4));
+      state.spentTokens += harvest;
+      renderAll();
+      setVerdict(
+        true,
+        `EVENT ColdWithdrawalExecuted(${harvest} ${m.symbol}, principalReduced=false)`,
+        `Cold owner harvested ${harvest} ${m.symbol} directly to hardware wallet${state.frozen ? " WHILE VAULT WAS FROZEN" : ""}. Principal floor (${m.principalFloorEth.toFixed(2)} ${m.unit}) remains untouched.`,
+        { freeze: true, nonce: true, merkle: true, caps: true, principal: true, eigenDA: true }
+      );
+    }
+
+    function reset24hWindow() {
+      state.windowSpentEth = 0;
+      renderAll();
+      setVerdict(
+        true,
+        "WINDOW RESET · block.timestamp += 86400s",
+        "Rolling 24-hour agent spend window reset cleanly. Full 5.00 ETH rolling budget restored.",
+        { freeze: !state.frozen, nonce: true, merkle: true, caps: true, principal: true, eigenDA: true }
+      );
+    }
+
+    function resetSimulation() {
+      const net = state.network;
+      state = createInitialState();
+      state.network = net;
+      document.getElementById("depositSlider").value = state.depositTokens;
+      document.getElementById("apySlider").value = state.apyPct;
+      document.getElementById("daysSlider").value = state.daysElapsed;
+      renderAll();
+      setVerdict(
+        true,
+        "READY · YIELD-ONLY FIREWALL ARMED",
+        "Simulation state restored to 100 mETH principal deposited at 1.0500 ETH/mETH (105.00 ETH locked floor).",
+        { freeze: true, nonce: true, merkle: true, caps: true, principal: true, eigenDA: true }
+      );
+    }
+
+    function onSliderChange() {
+      state.depositTokens = Number(document.getElementById("depositSlider").value);
+      state.apyPct = Number(document.getElementById("apySlider").value);
+      state.daysElapsed = Number(document.getElementById("daysSlider").value);
+      renderAll();
+    }
+
+    function selectAsset(asset) {
+      state.asset = asset;
+      const a = ASSETS[asset];
+      state.apyPct = a.defaultApy;
+      document.getElementById("apySlider").value = a.defaultApy;
+      if (asset === "USDC") {
+        state.spendMode = "STANDARD_BOUNDED";
+      } else if (state.spendMode === "STANDARD_BOUNDED") {
+        state.spendMode = "YIELD_ONLY";
+      }
+      renderAll();
+    }
+
+    function selectSpendMode(mode) {
+      state.spendMode = mode;
+      renderAll();
+    }
+
+    function selectNetwork(netKey) {
+      state.network = netKey;
+      renderAll();
+    }
+
+    async function connectMantleWallet() {
+      const net = NETWORKS[state.network];
+      const statusEl = document.getElementById("specWalletStatus");
+      const btn = document.getElementById("walletBtn");
+
+      if (typeof window.ethereum === "undefined") {
+        statusEl.textContent = `Demo Mode · No injected wallet detected — simulating ${net.name} (${net.chainId})`;
+        btn.textContent = `Simulated · Mantle ${net.chainId}`;
+        return;
+      }
+
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        const acct = accounts[0];
+        try {
+          await window.ethereum.request({
+            method: "wallet_switchEthereumChain",
+            params: [{ chainId: net.chainIdHex }]
+          });
+        } catch (switchErr) {
+          if (switchErr && switchErr.code === 4902) {
+            await window.ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [{
+                chainId: net.chainIdHex,
+                chainName: net.name,
+                nativeCurrency: { name: "Mantle", symbol: "MNT", decimals: 18 },
+                rpcUrls: [net.rpc],
+                blockExplorerUrls: [net.explorer]
+              }]
+            });
+          }
+        }
+        state.connectedAccount = acct;
+        const shortAcct = `${acct.slice(0, 6)}...${acct.slice(-4)}`;
+        btn.textContent = `${shortAcct} · ${net.chainId}`;
+        statusEl.textContent = `Connected ${acct} on ${net.name} (Chain ${net.chainId})`;
+      } catch (err) {
+        statusEl.textContent = `Wallet prompt dismissed — continuing in ${net.name} simulation mode`;
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

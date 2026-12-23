@@ -1,0 +1,24 @@
+# Foundry build artifacts & caches
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+*.log
+
+# Environment & secret material (NEVER commit keys)
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Scratch / verification screenshots
+*.png
+*.jpg
+__pycache__/
+node_modules/
