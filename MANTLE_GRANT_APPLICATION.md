@@ -10,7 +10,7 @@
 | **Requested Grant Amount** | **$20,000 USD equivalent in MNT** (milestone-based disbursement to self-custody Mantle wallet) |
 | **Target Networks** | Mantle Mainnet (`5000`) & Mantle Sepolia Testnet (`5003`) |
 | **Canonical Asset Integration** | Mantle `mETH` (`0xcDA86A272531e8640cD7F1a92c01839911B90bb0`), `cmETH`, and Mantle `USDC` |
-| **Live Interactive Demo** | [https://shah-limon.github.io/devcrypto-hub/mantleshield/](https://shah-limon.github.io/devcrypto-hub/mantleshield/) |
+| **Live Interactive Demo** | [https://amaduescs.github.io/devcrypto-hub/mantleshield/](https://amaduescs.github.io/devcrypto-hub/mantleshield/) |
 | **Narrated 720p Demo Video** | `dist/mantleshield-demo.mp4` (`2m01s`, `1280×720` 30fps H.264/AAC MP4, `7.87 MB`, `0` black frames — studio walkthrough + live `forge test -vv` `18/18` & `2,560` fuzz runs proof) |
 | **License** | MIT Open-Source Public Good (Zero protocol fee on core vault) |
 
@@ -66,7 +66,7 @@ Unlike slideware proposals, **MantleShield YieldGuard** already ships a complete
 - **Deployment Script Simulation:** `forge script script/DeployMantleShield.s.sol --chain-id 5000` succeeds cleanly (`4,540,982` gas).
 
 ### C. Zero-CDN Live Studio (Playwright Verified)
-- Deployed at [https://shah-limon.github.io/devcrypto-hub/mantleshield/](https://shah-limon.github.io/devcrypto-hub/mantleshield/)
+- Deployed at [https://amaduescs.github.io/devcrypto-hub/mantleshield/](https://amaduescs.github.io/devcrypto-hub/mantleshield/)
 - Verified via headless Playwright across Desktop (`1440×900`) and Mobile (`390×844`) with **0 console errors, 0 page errors, 0 failed network requests, and 0 layout overflow**.
 
 ---

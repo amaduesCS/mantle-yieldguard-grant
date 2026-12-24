@@ -2,7 +2,7 @@
 
 **Mantle-native `mETH` Yield-Bearing AI Agent Treasury, Scoped Spend-Policy Firewall & EigenDA Commitment Audit Anchor.**
 
-> **Live Interactive Studio:** [https://shah-limon.github.io/devcrypto-hub/mantleshield/](https://shah-limon.github.io/devcrypto-hub/mantleshield/)  
+> **Live Interactive Studio:** [https://amaduescs.github.io/devcrypto-hub/mantleshield/](https://amaduescs.github.io/devcrypto-hub/mantleshield/)  
 > **Target Network:** Mantle Mainnet (`5000`) & Mantle Sepolia Testnet (`5003`)  
 > **Canonical Mantle `mETH`:** `0xcDA86A272531e8640cD7F1a92c01839911B90bb0`  
 > **License:** MIT (Open-Source Mantle Public Good)
@@ -131,7 +131,7 @@ Dry-run verification (`forge script script/DeployMantleShield.s.sol --chain-id 5
 
 ## Interactive Live Studio
 
-Open `web/index.html` locally or visit the live deployment at [https://shah-limon.github.io/devcrypto-hub/mantleshield/](https://shah-limon.github.io/devcrypto-hub/mantleshield/).
+Open `web/index.html` locally or visit the live deployment at [https://amaduescs.github.io/devcrypto-hub/mantleshield/](https://amaduescs.github.io/devcrypto-hub/mantleshield/).
 
 - Zero external CDNs (`0` console, page, or network errors verified via headless Playwright at `1440×900` and `390×844`)
 - Real-time `mETH` APY & Days Elapsed accrual sliders with inline SVG exchange-rate curve
